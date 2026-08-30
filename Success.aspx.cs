@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using System;
 
 namespace DemoWebAndValidationControl
 {
@@ -11,11 +6,24 @@ namespace DemoWebAndValidationControl
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            litMessage.Text =
+            if (Session["Name"] != null)
+            {
+                litMessage.Text =
                     "Welcome <b>" +
                     Session["Name"] +
-                    "</b><br/>Department : " +
-                    Session["Department"];
+                    "</b><br/><br/>" +
+
+                    "Department : <b>" +
+                    Session["Department"] +
+                    "</b><br/><br/>" +
+
+                    "Your registration has been completed successfully.";
+            }
+            else
+            {
+                litMessage.Text =
+                    "Your registration has been completed successfully.";
+            }
         }
     }
 }
