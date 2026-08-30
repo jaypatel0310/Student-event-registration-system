@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -11,12 +8,14 @@ namespace DemoWebAndValidationControl
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
         }
 
-        protected void cvSkill_ServerValidate(object source, ServerValidateEventArgs args)
+        protected void cvSkill_ServerValidate(
+            object source,
+            ServerValidateEventArgs args)
         {
-            args.IsValid = (lstSkills.GetSelectedIndices().Length > 0);
+            args.IsValid =
+                lstSkills.GetSelectedIndices().Length > 0;
         }
 
         protected void btnSubmit_Click(object sender, EventArgs e)
@@ -24,7 +23,8 @@ namespace DemoWebAndValidationControl
             if (Page.IsValid)
             {
                 Session["Name"] = txtName.Text;
-                Session["Department"] = ddlDepartment.SelectedValue;
+                Session["Department"] =
+                    ddlDepartment.SelectedValue;
 
                 Response.Redirect("Success.aspx");
             }
@@ -46,14 +46,24 @@ namespace DemoWebAndValidationControl
             chkAccept.Checked = false;
 
             foreach (ListItem item in lstSkills.Items)
+            {
                 item.Selected = false;
+            }
 
             phMessage.Controls.Clear();
 
-            Literal l = new Literal();
-            l.Text = "<b>Form Cleared Successfully.</b>";
+            Literal message = new Literal();
 
-            phMessage.Controls.Add(l);
+            message.Text =
+                "<div style='margin-top:20px;" +
+                "padding:12px;" +
+                "background:#e9f8ef;" +
+                "color:#18864b;" +
+                "border-radius:6px;'>" +
+                "<b>Form cleared successfully!</b>" +
+                "</div>";
+
+            phMessage.Controls.Add(message);
         }
     }
 }
